@@ -7,6 +7,20 @@
 #include "IStatus.h"
 #include "IInventory.h"
 
+struct RobotRawState {
+    bool isPlayer{false};
+    int hp{100};
+    double maxHp{100.0};
+    double baseAttack{20.0};
+    int energy{50};
+    double maxEnergy{50.0};
+    int exp{0};
+    int expToNextRank{100};
+    int rank{1};
+    double speed{3.0};
+    double viewRadius{4.0};
+};
+
 class Robot {
 public:
     static constexpr int MoveEnergyCost = 15;
@@ -56,10 +70,19 @@ public:
     bool useAbility(std::size_t index, Field& field, const Point& target);
 
     bool addStatus(std::unique_ptr<IStatus> status);
+    bool restoreStatusRaw(std::unique_ptr<IStatus> status);
     std::size_t getStatusCount() const;
     const IStatus* getStatus(std::size_t index) const;
     bool canMove() const;
     void processStatusesOnTurnEnd();
+
+    void resetEnergy();
+    void clearStatuses();
+    void prepareForNextLevel(bool shouldClearStatuses = true);
+    void promoteToRank(int targetRank);
+
+    RobotRawState exportRawState() const;
+    static std::unique_ptr<Robot> fromRawState(const RobotRawState& state);
 
 private:
     void levelUp();

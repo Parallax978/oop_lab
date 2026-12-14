@@ -1,8 +1,15 @@
 #include "RangedAttack.h"
 
+#include <algorithm>
 #include "Field.h"
 #include "Robot.h"
 #include "Burning.h"
+
+RangedAttack::RangedAttack(int damage) : damage_(std::max(InitialDamage, damage)) {}
+
+std::string_view RangedAttack::getTypeId() const {
+    return "ranged_attack";
+}
 
 std::string_view RangedAttack::getName() const {
     return "Ranged attack";
@@ -14,6 +21,10 @@ int RangedAttack::getEnergyCost() const {
 
 int RangedAttack::getRange() const {
     return Range;
+}
+
+int RangedAttack::getUpgradeParam() const {
+    return damage_;
 }
 
 bool RangedAttack::requiresTarget() const {

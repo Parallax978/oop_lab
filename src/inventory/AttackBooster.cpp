@@ -2,6 +2,7 @@
 #include "AttackBoost.h"
 #include "Robot.h"
 
+std::string_view AttackBooster::getTypeId() const { return "attack_booster"; }
 std::string_view AttackBooster::getName() const { return "Attack booster"; }
 std::string AttackBooster::getDescription() const {
     return "+" + std::to_string(AttackBonus) + " attack for " + std::to_string(Duration) + " rounds";

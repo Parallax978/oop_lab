@@ -45,6 +45,8 @@ public:
     Cell& getCell(Point pt);
 
     bool addRobot(std::unique_ptr<Robot> robot, Point pt);
+    bool placeRobotRaw(std::unique_ptr<Robot> robot, Point pt);
+    std::unique_ptr<Robot> extractRobot(const Robot* robot);
 
     bool addFactory(std::unique_ptr<RobotFactory> factory);
 

@@ -1,8 +1,15 @@
 #include "AreaAttack.h"
 
+#include <algorithm>
 #include "Field.h"
 #include "Robot.h"
 #include "Overload.h"
+
+AreaAttack::AreaAttack(int radius) : radius_(std::max(1, radius)) {}
+
+std::string_view AreaAttack::getTypeId() const {
+    return "area_attack";
+}
 
 std::string_view AreaAttack::getName() const {
     return "Area attack";
@@ -13,6 +20,10 @@ int AreaAttack::getEnergyCost() const {
 }
 
 int AreaAttack::getRange() const {
+    return radius_;
+}
+
+int AreaAttack::getUpgradeParam() const {
     return radius_;
 }
 

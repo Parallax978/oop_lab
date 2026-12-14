@@ -4,8 +4,16 @@
 
 Overload::Overload(int turns) : turnsLeft_(std::max(0, turns)) {}
 
+std::string_view Overload::getTypeId() const {
+    return "overload";
+}
+
 std::string_view Overload::getName() const {
     return "Overload";
+}
+
+int Overload::getTurnsLeft() const {
+    return turnsLeft_;
 }
 
 std::string Overload::getDescription() const {

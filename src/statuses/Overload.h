@@ -6,7 +6,9 @@ class Overload : public IStatus {
 public:
     explicit Overload(int turns = 1);
 
+    std::string_view getTypeId() const override;
     std::string_view getName() const override;
+    int getTurnsLeft() const;
     std::string getDescription() const override;
     bool canMove() const override;
     bool onAbilityAttempt() override;

@@ -4,7 +4,9 @@
 #include "Robot.h"
 
 ItemPickupStatus::ItemPickupStatus(std::unique_ptr<IItem> item) : item_(std::move(item)) {}
+std::string_view ItemPickupStatus::getTypeId() const { return "item_pickup"; }
 std::string_view ItemPickupStatus::getName() const { return "Item pickup"; }
+const IItem* ItemPickupStatus::getItem() const { return item_.get(); }
 std::string ItemPickupStatus::getDescription() const {
     return item_ ? "Pickup: " + std::string(item_->getName()) + " - " + item_->getDescription()
                  : "Empty item pickup";

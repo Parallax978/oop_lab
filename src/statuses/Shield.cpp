@@ -4,8 +4,16 @@
 
 Shield::Shield(int damageCapacity) : damageCapacity_(std::max(0, damageCapacity)) {}
 
+std::string_view Shield::getTypeId() const {
+    return "shield";
+}
+
 std::string_view Shield::getName() const {
     return "Shield";
+}
+
+int Shield::getDamageCapacity() const {
+    return damageCapacity_;
 }
 
 std::string Shield::getDescription() const {

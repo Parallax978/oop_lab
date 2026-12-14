@@ -125,6 +125,12 @@ bool Robot::addStatus(std::unique_ptr<IStatus> status) {
     return true;
 }
 
+bool Robot::restoreStatusRaw(std::unique_ptr<IStatus> status) {
+    if (!status || status->isExpired()) return false;
+    statuses_.push_back(std::move(status));
+    return true;
+}
+
 std::size_t Robot::getStatusCount() const {
     return statuses_.size();
 }
@@ -152,6 +158,58 @@ void Robot::processStatusesOnTurnEnd() {
     }
     processingStatusTurn_ = false;
     removeExpiredStatuses();
+}
+
+void Robot::resetEnergy() {
+    energy_ = getMaxEnergy();
+}
+
+void Robot::clearStatuses() {
+    statuses_.clear();
+}
+
+void Robot::prepareForNextLevel(bool shouldClearStatuses) {
+    resetEnergy();
+    if (shouldClearStatuses) {
+        clearStatuses();
+    }
+}
+
+void Robot::promoteToRank(int targetRank) {
+    while (rank_ < targetRank) {
+        levelUp();
+    }
+}
+
+RobotRawState Robot::exportRawState() const {
+    return RobotRawState{
+        isPlayer_,
+        hp_,
+        maxHp_,
+        attack_,
+        energy_,
+        maxEnergy_,
+        exp_,
+        expToNextRank_,
+        rank_,
+        speed_,
+        viewRadius_
+    };
+}
+
+std::unique_ptr<Robot> Robot::fromRawState(const RobotRawState& state) {
+    auto robot = std::make_unique<Robot>(state.isPlayer, 1, 1, 0, 1, 1);
+    robot->maxHp_ = std::max(1.0, state.maxHp);
+    robot->hp_ = std::clamp(state.hp, 0, robot->getMaxHp());
+    robot->attack_ = std::max(1.0, state.baseAttack);
+    robot->maxEnergy_ = std::max(0.0, state.maxEnergy);
+    robot->energy_ = std::clamp(state.energy, 0, robot->getMaxEnergy());
+    robot->rank_ = std::max(1, state.rank);
+    robot->expToNextRank_ = std::max(1, state.expToNextRank);
+    robot->exp_ = std::clamp(state.exp, 0, robot->expToNextRank_ - 1);
+    robot->speed_ = std::max(1.0, state.speed);
+    robot->viewRadius_ = std::max(1.0, state.viewRadius);
+    return robot;
 }
 
 void Robot::removeExpiredStatuses() {

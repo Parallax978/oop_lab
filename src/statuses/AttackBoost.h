@@ -5,7 +5,10 @@
 class AttackBoost : public IStatus {
 public:
     explicit AttackBoost(int bonus = 10, int turns = 3);
+    std::string_view getTypeId() const override;
     std::string_view getName() const override;
+    int getBonus() const;
+    int getTurnsLeft() const;
     std::string getDescription() const override;
     int modifyAttack(int attack) const override;
     bool canMove() const override;

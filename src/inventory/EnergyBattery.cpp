@@ -1,6 +1,7 @@
 #include "EnergyBattery.h"
 #include "Robot.h"
 
+std::string_view EnergyBattery::getTypeId() const { return "energy_battery"; }
 std::string_view EnergyBattery::getName() const { return "Energy battery"; }
 std::string EnergyBattery::getDescription() const {
     return "Restores " + std::to_string(RestoreAmount) + " energy";

@@ -6,8 +6,20 @@
 Burning::Burning(int turns, int damagePerTurn)
     : turnsLeft_(std::max(0, turns)), damagePerTurn_(std::max(0, damagePerTurn)) {}
 
+std::string_view Burning::getTypeId() const {
+    return "burning";
+}
+
 std::string_view Burning::getName() const {
     return "Burning";
+}
+
+int Burning::getTurnsLeft() const {
+    return turnsLeft_;
+}
+
+int Burning::getDamagePerTurn() const {
+    return damagePerTurn_;
 }
 
 std::string Burning::getDescription() const {

@@ -78,6 +78,25 @@ bool Field::addRobot(std::unique_ptr<Robot> robot, Point pt) {
     return true;
 }
 
+bool Field::placeRobotRaw(std::unique_ptr<Robot> robot, Point pt) {
+    if (!robot || !isWalkable(pt) || getRobotAt(pt) != nullptr) {
+        return false;
+    }
+    robots_.emplace_back(pt, std::move(robot));
+    return true;
+}
+
+std::unique_ptr<Robot> Field::extractRobot(const Robot* robot) {
+    for (auto it = robots_.begin(); it != robots_.end(); ++it) {
+        if (it->second.get() == robot) {
+            auto extracted = std::move(it->second);
+            robots_.erase(it);
+            return extracted;
+        }
+    }
+    return nullptr;
+}
+
 bool Field::addFactory(std::unique_ptr<RobotFactory> factory) {
     Point tl = factory->getTopLeft();
     if (!isInside(tl) || !isInside({tl.x + 1, tl.y + 1})) {

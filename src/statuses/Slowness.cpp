@@ -5,8 +5,16 @@
 Slowness::Slowness(int turns)
     : turnsLeft_(std::max(0, turns)) {}
 
+std::string_view Slowness::getTypeId() const {
+    return "slowness";
+}
+
 std::string_view Slowness::getName() const {
     return "Slowness";
+}
+
+int Slowness::getTurnsLeft() const {
+    return turnsLeft_;
 }
 
 std::string Slowness::getDescription() const {

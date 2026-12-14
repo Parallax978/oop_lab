@@ -1,8 +1,15 @@
 #include "Healing.h"
 
+#include <algorithm>
 #include "Field.h"
 #include "Robot.h"
 #include "Shield.h"
+
+Healing::Healing(int healing) : healing_(std::max(InitialHealing, healing)) {}
+
+std::string_view Healing::getTypeId() const {
+    return "healing";
+}
 
 std::string_view Healing::getName() const {
     return "Healing";
@@ -18,6 +25,10 @@ bool Healing::requiresTarget() const {
 
 int Healing::getRange() const {
     return 0;
+}
+
+int Healing::getUpgradeParam() const {
+    return healing_;
 }
 
 bool Healing::use(Robot& user, Field& field, const Point&) {

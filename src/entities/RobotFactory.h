@@ -4,6 +4,7 @@
 class RobotFactory {
 public:
     RobotFactory(const Point& topLeft, int spawnInterval);
+    RobotFactory(const Point& topLeft, int spawnInterval, int turnsUntilSpawn);
 
     Point getTopLeft() const { return topLeft_; };
     int getSpawnInterval() const { return spawnInterval_; };

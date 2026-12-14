@@ -4,6 +4,13 @@
 #include "Field.h"
 #include "Robot.h"
 
+Teleportation::Teleportation(int energyCost)
+    : energyCost_(std::clamp(energyCost, MinEnergyCost, InitialEnergyCost)) {}
+
+std::string_view Teleportation::getTypeId() const {
+    return "teleportation";
+}
+
 std::string_view Teleportation::getName() const {
     return "Teleportation";
 }
@@ -18,6 +25,10 @@ bool Teleportation::requiresTarget() const {
 
 int Teleportation::getRange() const {
     return Range;
+}
+
+int Teleportation::getUpgradeParam() const {
+    return energyCost_;
 }
 
 bool Teleportation::use(Robot& user, Field& field, const Point& target) {

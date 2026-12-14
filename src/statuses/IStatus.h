@@ -10,6 +10,7 @@ class IStatus {
 public:
     virtual ~IStatus() = 0;
 
+    virtual std::string_view getTypeId() const = 0;
     virtual std::string_view getName() const = 0;
     virtual std::string getDescription() const { return std::string(getName()); }
     virtual bool onApply(Robot&) { return true; }
