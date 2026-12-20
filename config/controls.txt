@@ -1,0 +1,21 @@
+# Controls configuration for RoboGame
+# Format: COMMAND = KEY
+# All 18 commands must be bound with unique keys and no duplicate commands.
+MOVE_UP = W
+MOVE_DOWN = S
+MOVE_LEFT = A
+MOVE_RIGHT = D
+END_TURN = Space
+TOGGLE_STATUSES = Q
+OPEN_INVENTORY = I
+CONFIRM = Enter
+CANCEL = Escape
+SAVE_GAME = F5
+LOAD_GAME = F9
+EXIT_TO_MENU = M
+SELECT_1 = 1
+SELECT_2 = 2
+SELECT_3 = 3
+SELECT_4 = 4
+SELECT_5 = 5
+SELECT_6 = 6
