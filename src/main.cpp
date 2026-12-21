@@ -1,21 +1,25 @@
 #include <exception>
 #include <iostream>
-#include <utility>
-#include "GameManager.h"
-#include "SfmlGameView.h"
-#include "StartingField.h"
+#include "Application.h"
+#include "ConfigurableVisualStyle.h"
+#include "StandardVisualStyle.h"
+
+// Visual style selection via template parameter:
+//   StandardVisualStyle     - built-in graphical rendering
+//   ConfigurableVisualStyle - symbols and RGB colors loaded from config/visual.txt
+using SelectedVisualStyle = ConfigurableVisualStyle;
 
 int main() {
     try {
-        SfmlGameView view;
-        auto start = createStartingField();
-        start.player->addAbility(view.selectStartingAbility(start.player->getEnergy()));
-        GameManager game(std::move(start.field), start.player, view);
-        game.run();
-    } catch (const GameViewClosed&) {
-        return 0;
+        Application<SelectedVisualStyle> app(
+            "config/controls.txt",
+            "config/visual.txt",
+            "data/levels.txt",
+            "saves/save1.txt");
+        app.run();
     } catch (const std::exception& error) {
-        std::cerr << "Cannot start graphical game: " << error.what() << '\n';
+        std::cerr << "Cannot start RoboGame: " << error.what() << '\n';
         return 1;
     }
+    return 0;
 }

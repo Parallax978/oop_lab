@@ -26,13 +26,18 @@ set(CORE_SOURCES
         src/core/Field.cpp
         src/entities/Robot.cpp
         src/entities/RobotFactory.cpp
-        src/inventory/IInventory.h
         src/inventory/Inventory.cpp
         src/inventory/HealthPack.cpp
         src/inventory/EnergyBattery.cpp
         src/inventory/AttackBooster.cpp
-        src/game/StartingField.cpp
+        src/game/Difficulty.cpp
         src/game/EnemyCreation.cpp
+        src/levels/FixedLevelStrategy.cpp
+        src/levels/RandomLevelGenerator.cpp
+        src/levels/EndlessLevelStrategy.cpp
+        src/input/KeyConfig.cpp
+        src/input/CommandInputSystem.cpp
+        src/persistence/SaveLoadSystem.cpp
 )
 
 add_library(RoboGameCore STATIC ${CORE_SOURCES})
@@ -44,6 +49,9 @@ target_include_directories(RoboGameCore PUBLIC
         src/core
         src/entities
         src/game
+        src/levels
+        src/input
+        src/persistence
 )
 
 include(FetchContent)
@@ -59,10 +67,26 @@ FetchContent_Declare(SFML
 )
 FetchContent_MakeAvailable(SFML)
 
-add_executable(RoboGame src/main.cpp src/game/GameManager.cpp
-    src/graphics/GraphicsRenderer.cpp src/graphics/SfmlGameView.cpp)
-target_include_directories(RoboGame PRIVATE src/graphics)
+add_executable(RoboGame
+    src/main.cpp
+    src/visualization/VisualConfig.cpp
+    src/visualization/StandardVisualStyle.cpp
+    src/visualization/ConfigurableVisualStyle.cpp
+    src/app/WindowHost.cpp
+    src/app/SfmlKeyAdapter.cpp
+)
+target_include_directories(RoboGame PRIVATE
+    src/visualization
+    src/app
+)
 target_link_libraries(RoboGame PRIVATE RoboGameCore SFML::Graphics)
+
+add_custom_command(TARGET RoboGame POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/config $<TARGET_FILE_DIR:RoboGame>/config
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/data $<TARGET_FILE_DIR:RoboGame>/data
+)
 
 if (WIN32)
     set_target_properties(RoboGame PROPERTIES WIN32_EXECUTABLE TRUE)
