@@ -1,0 +1,32 @@
+# Visual theme configuration for RoboGame (ConfigurableVisualStyle)
+# Format: entity = <symbol> <R> <G> <B>
+
+[normal]
+player = @ 65 205 180
+enemy = E 230 95 105
+wall = # 150 164 177
+floor = . 75 95 112
+rough_terrain = ~ 180 140 85
+factory = F 245 183 85
+fog_hidden = ? 40 50 65
+target_cursor = X 250 200 80
+
+[status]
+player = @ 65 205 180
+enemy = E 230 95 105
+wall = # 120 135 150
+floor = . 55 70 85
+rough_terrain = ~ 155 120 75
+factory = F 210 155 75
+fog_hidden = ? 40 50 65
+status_slowness = S 240 200 75
+status_overload = O 175 115 235
+status_burning = B 250 130 65
+status_shield = D 85 165 245
+status_item_pickup = I 100 225 110
+status_attack_boost = A 235 130 195
+
+[targeting]
+player = @ 100 235 210
+enemy = ! 255 85 95
+target_cursor = + 255 220 70
